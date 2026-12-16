@@ -12,6 +12,10 @@ git -C publication describe --tags --always
 
 ## Non publié
 
+### Ajouté
+
+- **Licence** : MIT ([`LICENSE`](LICENSE)).
+
 ---
 
 ## v1.2.0 — 2026-10-26

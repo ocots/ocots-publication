@@ -114,3 +114,7 @@ corrective sinon. Procédure, comme pour `ocots-conventions` :
 3. le workflow `release.yml` crée la release GitHub (notes = section du
    CHANGELOG) et vérifie que le script annonce bien le tag ;
 4. les cours montent l'épingle de `publication/`, une PR par cours.
+
+## Licence
+
+[MIT](LICENSE).
