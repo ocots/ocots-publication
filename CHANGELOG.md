@@ -14,6 +14,10 @@ git -C publication describe --tags --always
 
 ### Modifié
 
+- **Workflow de release** : fusionner la PR de version (section `## vX.Y.Z — date`
+  et `VERSION` du script) pose le tag et crée la release, après avoir vérifié que
+  le script annonce la version ; plus de tag poussé à la main.
+
 - **Nom** : le dépôt s'appelle désormais `ocots/publish-tool` (c'était `ocots/ocots-publication`, et avant `ocourses/ocots-publication` ; les anciennes adresses redirigent). Le README donne la nouvelle adresse. La commande `publier-etudiant` et le dossier `publication/` des cours restent (ocots/agent-rules#2).
 
 ### Ajouté
