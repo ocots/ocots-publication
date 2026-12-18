@@ -11,7 +11,7 @@ seulement), `git` et `gh` authentifié.
 
 ## Dans un cours
 
-Comme `latex-template` et `ocots-conventions`, en sous-module épinglé :
+Comme `latex-template` et `ocourses/conventions`, en sous-module épinglé :
 
 ```bash
 git submodule add https://github.com/ocots/publish-tool publication
@@ -105,7 +105,7 @@ python3 -m unittest discover -s tests
 
 Versions sémantiques : majeure si `publication.toml` ou le comportement d'une
 commande change de façon incompatible, mineure pour une fonction ajoutée,
-corrective sinon. Procédure, comme pour `ocots-conventions` :
+corrective sinon. Procédure, comme pour `ocourses/conventions` :
 
 1. PR `chore(release): vX.Y.Z` : section `## vX.Y.Z — date` du CHANGELOG et
    constante `VERSION` de `bin/publier-etudiant` ;
