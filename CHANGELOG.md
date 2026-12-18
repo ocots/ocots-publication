@@ -14,6 +14,8 @@ git -C publication describe --tags --always
 
 ### Modifié
 
+- **README** : `ocots-conventions` s'appelle désormais `ocourses/conventions` (ocots/agent-rules#2).
+
 - **Workflow de release** : fusionner la PR de version (section `## vX.Y.Z — date`
   et `VERSION` du script) pose le tag et crée la release, après avoir vérifié que
   le script annonce la version ; plus de tag poussé à la main.
