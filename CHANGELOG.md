@@ -26,6 +26,8 @@ git -C publication describe --tags --always
 
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
 
+- **Tests du cycle de publication** (`tests/test_cycle.py`) : `simuler`, `preparer`, `deployer`, `finaliser`, `etat`, `vider` et `initialiser`, lancés comme en ligne de commande, avec un faux `gh` (`tests/faux/gh`) qui tient les PR ; git tourne pour de vrai, vers une origine nue locale.
+
 ---
 
 ## v1.2.0 — 2026-10-26

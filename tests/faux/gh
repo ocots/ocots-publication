@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Faux `gh` pour les tests : les PR du dépôt étudiant, dans $FAUX_GH_ETAT.
+
+État : {"prs": {"<branche>": {"state": "OPEN|MERGED|CLOSED", "url": "...",
+                              "base": "...", "title": "...", "body": "..."}}}
+Répond à `gh pr view <branche> --json ... --jq ...` (sortie 1 sans PR, comme
+gh) et à `gh pr create --base --head --title --body` (écrit la PR, imprime son
+URL). Chaque appel est ajouté en une ligne JSON à $FAUX_GH_JOURNAL."""
+
+import json
+import os
+import subprocess
+import sys
+
+args = sys.argv[1:]
+with open(os.environ["FAUX_GH_JOURNAL"], "a", encoding="utf-8") as fh:
+    fh.write(json.dumps(args, ensure_ascii=False) + "\n")
+with open(os.environ["FAUX_GH_ETAT"], encoding="utf-8") as fh:
+    etat = json.load(fh)
+
+
+def option(nom):
+    return args[args.index(nom) + 1] if nom in args else None
+
+
+if args[:2] == ["pr", "view"]:
+    pr = etat["prs"].get(args[2])
+    if pr is None:
+        print(f'no pull requests found for branch "{args[2]}"', file=sys.stderr)
+        sys.exit(1)
+    champs = {c: pr.get(c, "") for c in option("--json").split(",")}
+    r = subprocess.run(["jq", "-r", option("--jq")], input=json.dumps(champs),
+                       text=True, capture_output=True)
+    sys.stdout.write(r.stdout)
+    sys.exit(r.returncode)
+
+if args[:2] == ["pr", "create"]:
+    tete = option("--head")
+    url = f"https://github.com/ocourses/etudiant/pull/{len(etat['prs']) + 1}"
+    etat["prs"][tete] = {"state": "OPEN", "url": url, "base": option("--base"),
+                         "title": option("--title"), "body": option("--body")}
+    with open(os.environ["FAUX_GH_ETAT"], "w", encoding="utf-8") as fh:
+        json.dump(etat, fh, ensure_ascii=False)
+    print(url)
+    sys.exit(0)
+
+print(f"faux gh : {' '.join(args)} non pris en charge", file=sys.stderr)
+sys.exit(2)
