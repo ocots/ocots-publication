@@ -105,13 +105,14 @@ python3 -m unittest discover -s tests
 
 Versions sémantiques : majeure si `publication.toml` ou le comportement d'une
 commande change de façon incompatible, mineure pour une fonction ajoutée,
-corrective sinon. Procédure, comme pour `ocourses/conventions` :
+corrective sinon. Procédure, la même pour toutes les pièces partagées :
 
 1. PR `chore(release): vX.Y.Z` : section `## vX.Y.Z — date` du CHANGELOG et
    constante `VERSION` de `bin/publier-etudiant` ;
 2. sa fusion suffit : le workflow `release.yml` vérifie que le script annonce
-   bien la version, pose le tag sur le commit de merge et crée la release GitHub
-   (notes = section du CHANGELOG). Aucun tag à la main ;
+   bien la version, puis l'action commune `ocots/agent-rules/actions/release` pose
+   le tag sur le commit de merge et crée la release GitHub (notes = section du
+   CHANGELOG). Aucun tag à la main ;
 3. les cours montent l'épingle de `publication/`, une PR par cours.
 
 ## Licence

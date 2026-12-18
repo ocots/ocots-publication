@@ -14,6 +14,8 @@ git -C publication describe --tags --always
 
 ### Modifié
 
+- **Workflow de release** : il appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0` au lieu de sa propre copie ; `notes-de-version` est retiré (sa copie prenait la section `v1.2.1-rc.1` pour `v1.2.1`). La procédure ne change pas.
+
 - **README** : `ocots-conventions` s'appelle désormais `ocourses/conventions` (ocots/agent-rules#2).
 
 - **Workflow de release** : fusionner la PR de version (section `## vX.Y.Z — date`
