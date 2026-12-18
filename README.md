@@ -1,6 +1,6 @@
 <!-- LTeX: language=fr-FR -->
 
-# `ocots-publication` — publier les supports d'un cours vers son dépôt étudiant
+# `publish-tool` — publier les supports d'un cours vers son dépôt étudiant
 
 Un cours a deux dépôts : le dépôt **enseignant** (sources LaTeX, corrigés,
 sites en chantier), privé, et le dépôt **étudiant**, public, qui ne contient que
@@ -11,10 +11,10 @@ seulement), `git` et `gh` authentifié.
 
 ## Dans un cours
 
-Comme `ocots-latex-template` et `ocots-conventions`, en sous-module épinglé :
+Comme `latex-template` et `ocots-conventions`, en sous-module épinglé :
 
 ```bash
-git submodule add https://github.com/ocourses/ocots-publication publication
+git submodule add https://github.com/ocots/publish-tool publication
 git -C publication checkout v1.0.0
 ```
 
